@@ -1,0 +1,5 @@
+.git
+.vercel
+build
+*.zip
+.DS_Store

@@ -1,0 +1,13 @@
+FROM gcc:14-bookworm AS builder
+WORKDIR /build
+COPY include ./include
+COPY src ./src
+RUN g++ -std=c++17 -O2 -pipe -pthread -Wall -Wextra -Wpedantic -Iinclude \
+    src/main.cpp src/SmartHome.cpp src/HtmlRenderer.cpp src/HttpServer.cpp \
+    -o /gridwise-server
+
+FROM debian:bookworm-slim
+ENV PORT=80
+COPY --from=builder /gridwise-server /usr/local/bin/gridwise-server
+EXPOSE 80
+CMD ["/usr/local/bin/gridwise-server"]
